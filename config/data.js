@@ -1,25 +1,25 @@
 const CONFIG = {
   "name": "Miskolczi Levente",
-  "title": "Junior Software Developer | Software Development & Testing Technician | Computer Science Engineering Student.",
+  "title": "Software Development & Testing Technician",
   "bio": "Szenvedélyes szoftverfejlesztő, aki szeret modern technológiákkal dolgozni és folyamatosan tanulni.",
-  "email": "minta.bela@email.hu",
+  "email": "mlevente05@gmail.com",
   "location": "Budapest, Magyarország",
   "avatar": "",
   "socialLinks": {
-    "linkedin": "https://linkedin.com/in/minta-bela"
+    "linkedin": "https://www.linkedin.com/in/miskolczi-levente-99b60440b/"
   },
   "education": [
     {
       "institution": "Budapesti Műszaki Egyetem",
       "degree": "Mérnökinformatikus BSc",
-      "year": "2021 - 2025",
+      "year": "2026 - ",
       "description": "Szoftvertechnológia specializáció"
     },
     {
-      "institution": "GINOP Programozó OKJ",
-      "degree": "Szoftverfejlesztő",
-      "year": "2019 - 2021",
-      "description": "Webfejlesztés és adatbázis-kezelés"
+      "institution": "Ceglédi SZC Közgazdasági és Informatikai Technikum",
+      "degree": "Szoftverfejlesztő és -tesztelő",
+      "year": "2021 - 2026",
+      "description": "C# Application (WPF, NUnit)\nBackend (Node.js, Sequileze, jest, supertest)\nFrontend (React Framework, Shadcn, zod, Axios)\nHTML, CSS, Javascript\nDatabase (MySql)\nPython"
     }
   ],
   "skills": [
@@ -45,26 +45,19 @@ const CONFIG = {
       "items": [
         { "name": "Git", "level": 85 },
         { "name": "Docker", "level": 60 },
-        { "name": "Linux", "level": 70 }
+        { "name": "Linux", "level": 60 }
       ]
     }
   ],
   "repos": [
     {
-      "name": "projekt-neve",
-      "description": "Rövid leírás a projektről.",
-      "url": "https://github.com/felhasznalo/projekt",
-      "language": "JavaScript",
+      "name": "GPASS app",
+      "description": "Egy modern GPS alapú navigációs alkalmazás",
+      "url": "https://github.com/MandariNNN69/GPS_APP_SzKM",
+      "language": "TypeScript",
       "stars": 12,
       "forks": 3
     },
-    {
-      "name": "masik-projekt",
-      "description": "Egy másik projekt leírása.",
-      "url": "https://github.com/felhasznalo/masik-projekt",
-      "language": "Python",
-      "stars": 5,
-      "forks": 1
-    }
+    
   ]
 };

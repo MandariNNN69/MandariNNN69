@@ -1,58 +1,92 @@
-/* --- Page switching --- */
+/* ===== PAGE SWITCHING ===== */
 let currentPage = null;
 
 function switchPage(pageId) {
   if (pageId === currentPage) return;
+
+  const oldPage = document.querySelector(`.page.active`);
+  const newPage = document.querySelector(`.page[data-page="${pageId}"]`);
+  const newBtn = document.querySelector(`.nav-btn[data-page="${pageId}"]`);
+
+  if (!newPage) return;
+
+  if (oldPage) oldPage.classList.remove('active');
+
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  if (newBtn) newBtn.classList.add('active');
+
+  newPage.classList.add('active');
   currentPage = pageId;
 
-  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-
-  const page = document.querySelector(`.page[data-page="${pageId}"]`);
-  const btn = document.querySelector(`.nav-btn[data-page="${pageId}"]`);
-  if (page) page.classList.add('active');
-  if (btn) btn.classList.add('active');
-
   if (pageId === 'skills') animateAllSkillBars();
-  if (pageId === 'projects' && window._reposReady) {
-    const grid = document.getElementById('repo-grid');
-    if (grid && grid.children.length === 0 && window._cachedRepos) {
-      renderRepos(window._cachedRepos);
-    }
-  }
+  if (pageId === 'education') animateTimeline();
 }
 
-/* --- Profile --- */
+/* ===== PROFILE ===== */
 function renderProfile(config) {
   const el = document.getElementById('profile-content');
   const initials = config.name.split(' ').map(w => w[0]).join('').toUpperCase();
   el.innerHTML = `
     <div class="profile-header">
-      <div class="avatar">
-        ${config.avatar ? `<img src="${config.avatar}" alt="${config.name}">` : initials}
+      <div class="avatar-wrapper">
+        <div class="avatar-ring"></div>
+        <div class="avatar-ring-pulse"></div>
+        <div class="avatar">
+          ${config.avatar ? `<img src="${config.avatar}" alt="${config.name}">` : initials}
+        </div>
       </div>
       <h1>${config.name}</h1>
-      <div class="title">${config.title}</div>
-      ${config.bio ? `<p class="bio">${config.bio}</p>` : ''}
+      <div class="title-wrapper">
+        <span class="typed-text"></span><span class="typed-cursor"></span>
+      </div>
+      ${config.bio ? `<p class="bio-text">${config.bio}</p>` : ''}
+      <div class="profile-divider"></div>
     </div>
     <div class="contact-grid">
       ${config.email ? `
-        <a href="mailto:${config.email}" class="contact-item">${mailIcon()} ${config.email}</a>
+        <a href="mailto:${config.email}" class="contact-item">
+          ${mailIcon()} <span>${config.email}</span>
+        </a>
       ` : ''}
       ${config.location ? `
-        <span class="contact-item">${pinIcon()} ${config.location}</span>
+        <span class="contact-item">${pinIcon()} <span>${config.location}</span></span>
       ` : ''}
       ${config.socialLinks?.linkedin ? `
-        <a href="${config.socialLinks.linkedin}" target="_blank" class="contact-item">${linkIcon()} LinkedIn</a>
+        <a href="${config.socialLinks.linkedin}" target="_blank" class="contact-item">
+          ${linkIcon()} <span>LinkedIn</span>
+        </a>
       ` : ''}
       ${config.socialLinks?.website ? `
-        <a href="${config.socialLinks.website}" target="_blank" class="contact-item">${linkIcon()} Weboldal</a>
+        <a href="${config.socialLinks.website}" target="_blank" class="contact-item">
+          ${linkIcon()} <span>Weboldal</span>
+        </a>
       ` : ''}
     </div>
   `;
+
+  startTypewriter(config.title);
 }
 
-/* --- Skills --- */
+/* ===== TYPEWRITER ===== */
+function startTypewriter(text) {
+  const el = document.querySelector('.typed-text');
+  if (!el) return;
+  el.textContent = '';
+  let i = 0;
+  const speed = 40;
+
+  function type() {
+    if (i < text.length) {
+      el.textContent += text.charAt(i);
+      i++;
+      setTimeout(type, speed + Math.random() * 30);
+    }
+  }
+
+  setTimeout(type, 500);
+}
+
+/* ===== SKILLS ===== */
 function renderSkills(config) {
   const el = document.getElementById('skills-content');
   if (!config.skills || config.skills.length === 0) {
@@ -76,6 +110,19 @@ function renderSkills(config) {
 }
 
 function animateAllSkillBars() {
+  const items = document.querySelectorAll('#skills-content .skill-item');
+
+  items.forEach((item, i) => {
+    item.classList.remove('animate-in');
+    item.style.animationDelay = `${i * 0.07}s`;
+  });
+
+  void document.body.offsetHeight;
+
+  items.forEach((item, i) => {
+    setTimeout(() => item.classList.add('animate-in'), i * 20);
+  });
+
   document.querySelectorAll('#skills-content .skill-fill').forEach((bar, i) => {
     const target = parseInt(bar.dataset.target);
     const label = bar.closest('.skill-item').querySelector('.skill-level');
@@ -84,59 +131,73 @@ function animateAllSkillBars() {
       bar.style.setProperty('--target', target + '%');
       bar.classList.add('animate');
 
-      let current = 0;
-      const step = Math.max(1, Math.floor(target / 30));
-      const interval = setInterval(() => {
-        current += step;
-        if (current >= target) { current = target; clearInterval(interval); }
-        if (label) label.textContent = current;
-      }, 18);
-    }, i * 60);
+      if (label) {
+        let current = 0;
+        const step = Math.max(1, Math.floor(target / 35));
+        const interval = setInterval(() => {
+          current += step;
+          if (current >= target) { current = target; clearInterval(interval); }
+          label.textContent = current;
+        }, 16);
+      }
+    }, i * 80 + 200);
   });
 }
 
-/* --- Education --- */
+/* ===== EDUCATION (Timeline) ===== */
 function renderEducation(config) {
   const el = document.getElementById('edu-content');
   if (!config.education || config.education.length === 0) {
     el.innerHTML = '<p class="loading">Nincsenek végzettségek megadva.</p>';
     return;
   }
-  el.innerHTML = config.education.map(edu => `
-    <div class="edu-item">
-      <div class="edu-icon">${hatIcon()}</div>
-      <div class="edu-info">
-        <h4>${edu.degree}</h4>
-        <div class="edu-meta">${edu.institution} &middot; ${edu.year}</div>
-        ${edu.description ? `<div class="edu-desc">${edu.description}</div>` : ''}
+  el.innerHTML = `
+    <div class="timeline">
+      <div class="timeline-line">
+        <div class="timeline-line-progress" id="timeline-progress"></div>
       </div>
+      ${config.education.map(edu => `
+        <div class="timeline-item">
+          <div class="timeline-dot">${hatIcon()}</div>
+          <div class="timeline-card">
+            <div class="timeline-year">${edu.year}</div>
+            <h4>${edu.degree}</h4>
+            <div class="timeline-meta">${edu.institution}</div>
+            ${edu.description ? `<div class="timeline-desc">${edu.description}</div>` : ''}
+          </div>
+        </div>
+      `).join('')}
     </div>
-  `).join('');
+  `;
 }
 
-/* --- Projects --- */
-function renderRepos(repos) {
+function animateTimeline() {
+  const progress = document.getElementById('timeline-progress');
+  if (!progress) return;
+  progress.style.height = '100%';
+}
+
+/* ===== PROJECTS ===== */
+function renderRepos(config) {
   const el = document.getElementById('repo-grid');
-  window._reposReady = true;
-  window._cachedRepos = repos;
+  const repos = config.repos || [];
 
-  if (currentPage !== 'projects') return;
-
-  if (!repos || repos.length === 0) {
-    el.innerHTML = '<p class="loading">Nincsenek GitHub repók.</p>';
+  if (repos.length === 0) {
+    el.innerHTML = '<p class="loading">Nincsenek projektek megadva.</p>';
     return;
   }
+
   el.innerHTML = repos.map(repo => `
-    <a href="${repo.url}" target="_blank" class="repo-card">
+    <a href="${repo.url}" target="_blank" class="repo-card" data-tilt>
       <h4>${repo.name}</h4>
       ${repo.description ? `<p>${repo.description}</p>` : '<p style="color:var(--text-dim)">Nincs leírás</p>'}
       <div class="repo-meta">
         ${repo.language ? `<span><span class="lang-dot" style="background:${getLangColor(repo.language)}"></span>${repo.language}</span>` : ''}
-        <span>${starIcon()} ${repo.stars}</span>
-        <span>${forkIcon()} ${repo.forks}</span>
       </div>
     </a>
   `).join('');
+
+  initTilt();
 }
 
 function getLangColor(lang) {
@@ -150,7 +211,28 @@ function getLangColor(lang) {
   return colors[lang] || '#6b7280';
 }
 
-/* --- Navigation --- */
+/* ===== 3D TILT ===== */
+function initTilt() {
+  document.querySelectorAll('[data-tilt]').forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+      const rotateX = ((y - centerY) / centerY) * -6;
+      const rotateY = ((x - centerX) / centerX) * 6;
+      card.style.transform =
+        `perspective(600px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-6px)`;
+    });
+
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = '';
+    });
+  });
+}
+
+/* ===== NAVIGATION ===== */
 function renderNav() {
   const nav = document.getElementById('nav');
   const items = [
@@ -167,23 +249,20 @@ function renderNav() {
   });
 }
 
-/* --- Init --- */
+/* ===== INIT ===== */
 function init() {
   renderNav();
   renderProfile(CONFIG);
   renderSkills(CONFIG);
   renderEducation(CONFIG);
+  renderRepos(CONFIG);
 
   switchPage('profile');
-
-  window._reposReady = true;
-  window._cachedRepos = CONFIG.repos || [];
-  renderRepos(CONFIG.repos);
 }
 
 document.addEventListener('DOMContentLoaded', init);
 
-/* --- SVG ikonok --- */
+/* ===== SVG ICONS ===== */
 function mailIcon() {
   return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>';
 }

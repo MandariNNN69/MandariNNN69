@@ -8,24 +8,37 @@
 </head>
 <body>
 
-  <div class="bg-gradient"></div>
+  <div class="bg-canvas"></div>
+  <div class="orb orb--1"></div>
+  <div class="orb orb--2"></div>
+  <div class="orb orb--3"></div>
+  <div class="grid-overlay"></div>
 
   <div class="app">
 
     <div class="page glass" data-page="profile" id="profile-content"></div>
 
     <div class="page glass" data-page="skills">
-      <div class="section-header">Képességek</div>
+      <div class="section-header">
+        <span class="section-header-label">Képességek</span>
+        <span class="section-header-line"></span>
+      </div>
       <div class="skills-body" id="skills-content"></div>
     </div>
 
     <div class="page glass" data-page="education">
-      <div class="section-header">Végzettségek</div>
-      <div class="edu-list" id="edu-content"></div>
+      <div class="section-header">
+        <span class="section-header-label">Végzettségek</span>
+        <span class="section-header-line"></span>
+      </div>
+      <div id="edu-content"></div>
     </div>
 
     <div class="page glass" data-page="projects">
-      <div class="section-header">GitHub Projektek</div>
+      <div class="section-header">
+        <span class="section-header-label">GitHub Projektek</span>
+        <span class="section-header-line"></span>
+      </div>
       <div class="projects-body">
         <div class="repo-grid" id="repo-grid"></div>
       </div>
