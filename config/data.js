@@ -10,10 +10,10 @@ const CONFIG = {
   },
   "education": [
     {
-      "institution": "Budapesti Műszaki Egyetem",
+      "institution": "Neumann János Egyetem",
       "degree": "Mérnökinformatikus BSc",
       "year": "2026 - ",
-      "description": "Szoftvertechnológia specializáció"
+      "description": "Szoftvertechnológia specializáció\nLevelező szakon"
     },
     {
       "institution": "Ceglédi SZC Közgazdasági és Informatikai Technikum",
@@ -53,11 +53,20 @@ const CONFIG = {
     {
       "name": "GPASS app",
       "description": "Egy modern GPS alapú navigációs alkalmazás",
-      "url": "https://github.com/MandariNNN69/GPS_APP_SzKM",
+      "url": "https://github.com/MiskolcziLevente05/GPS_APP_SzKM",
       "language": "TypeScript",
-      "stars": 12,
-      "forks": 3
     },
-    
+    {
+      "name": "MSH",
+      "description": "3D asset manager",
+      "url": "https://github.com/MiskolcziLevente05/MSH",
+      "language": "TypeScript",
+    },
+    {
+      "name": "Vinted Price Monitor",
+      "description": "Automated real-time price monitoring and scraping script",
+      "url": "https://github.com/MiskolcziLevente05/vinted-price-monitor",
+      "language": "Python",
+    },
   ]
 };
